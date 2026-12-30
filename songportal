@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THEPLOTDICKENS.COM</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: #000;
+      font: 20px/1.5 Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .main-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    h1 { font-size: 24px; margin: 20px 0 0; }
+    h2 { font-size: 22px; margin: 25px 0 5px; }
+    ul { margin: 5px 0 0; padding-left: 20px; }
+    li { margin-bottom: 8px; overflow-wrap: break-word; }
+
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+      padding: 10px 0;
+    }
+
+    a, .close-btn {
+      color: red;
+      text-decoration: underline;
+    }
+    a:visited { color: red; }
+
+    .profile-image-container {
+      width: 408px;
+      max-width: 100%;
+      margin: 0 auto 15px;
+    }
+    .profile-image-container img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .close-btn {
+      display: block;
+      margin: 20px 0;
+      background: none;
+      border: 0;
+      padding: 0;
+      font: inherit;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<!-------------------------------------------->
+<!---            INTRO SECTION              -->
+<!---            INTRO SECTION              -->
+<!---            INTRO SECTION              -->
+<!-------------------------------------------->
+<div style="text-align: center;">
+<div class="main-wrapper">
+
+  <div class="profile-image-container">
+    <img src="https://raw.githubusercontent.com/theplotdickens/theplotdickens/main/Brian%20Dickens%20Press%20by%20Carin%20Teresa%20(3).jpg" alt="Brian Dickens at the bridge">
+  </div>
+  <h4><i>(press to open large press image, photo by Carin Teresa)</i></h4>
+
+</div>
+</body>
+</html>
