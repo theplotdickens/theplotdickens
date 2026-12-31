@@ -14,11 +14,29 @@
     }
 
     body {
+      position: relative;
       margin: 0;
+      min-height: 100vh;
       background: #fff;
       color: #000;
       font: 20px/1.5 Arial, sans-serif;
       overflow-x: hidden;
+    }
+
+    /* Tiled low-opacity album art background */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("https://f4.bcbits.com/img/0048719323_20.jpg");
+      background-repeat: repeat;
+      background-size: 250px;
+      opacity: 0.1;
+      z-index: -1;
+      pointer-events: none;
     }
 
     .main-wrapper {
@@ -32,10 +50,31 @@
     ul { margin: 5px 0 0; padding-left: 20px; }
     li { margin-bottom: 8px; overflow-wrap: break-word; }
 
+    /* Optional class for left-aligned, bulletless tracklists */
+    ul.tracklist {
+      list-style: none;
+      padding-left: 0;
+      margin-left: 0;
+      text-align: left;
+    }
+
+    /* Play / Pause symbols for dropdown summaries */
     summary {
+      list-style: none;
       cursor: pointer;
       font-weight: bold;
       padding: 10px 0;
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    summary::before {
+      content: "▶\FE0E";
+      display: inline-block;
+      margin-right: 8px;
+    }
+    details[open] summary::before {
+      content: "⏸\FE0E";
     }
 
     a, .close-btn {
@@ -64,9 +103,44 @@
       font: inherit;
       cursor: pointer;
     }
+
+    /* Mobile & Desktop Hover/Tap Tooltip */
+    .tooltip {
+      position: relative;
+      border-bottom: 1px dotted #666;
+      cursor: help;
+    }
+
+    .tooltip::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: 125%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #222;
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-size: 15px;
+      line-height: 1.3;
+      width: max-content;
+      max-width: 260px;
+      white-space: normal;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+      z-index: 10;
+    }
+
+    .tooltip:hover::after,
+    .tooltip:focus::after {
+      opacity: 1;
+    }
   </style>
 </head>
 <body>
+
 
 <!-------------------------------------------->
 <!---            INTRO SECTION              -->
@@ -76,10 +150,311 @@
 <div style="text-align: center;">
 <div class="main-wrapper">
 
-  <div class="profile-image-container">
-    <img src="https://raw.githubusercontent.com/theplotdickens/theplotdickens/main/Brian%20Dickens%20Press%20by%20Carin%20Teresa%20(3).jpg" alt="Brian Dickens at the bridge">
-  </div>
-  <h4><i>(press to open large press image, photo by Carin Teresa)</i></h4>
+
+<a href=
+"www.theplotdickens.com">www.theplotdickens.com</a>
+<div><h3>You have entered the SONG PORTAL.</h3>
+<div><h4>Brave, if you ask me.</h4>
+<div><h4>Click the arrows next to the songs to reveal a Bandcamp player and annotated lyrics for all songs, click the top pause button or the "CLOSE" link at the end of the song to minimize.</h4>
+
+
+<ul style="list-style-type: none; padding-left: 0; margin-left: 0; text-align: left;">
+
+<center><div><h3>"You Can Close Your Eyes And Be True"</div></h3></center>
+<li><b>5. Look The Part</b>.
+<li><b>6. The Wonderful Price of Free</b>.
+<li><b>7. Anna's Elixir</b>.
+<li><b>8. Tonin Town</b>.
+<li><b>9. Silence Lab</b>.
+<li><b>10. God's Home Office</b>.
+<li><b>11. Skippy (The Shop on Railroad Square)</b>.
+<li><b>12. Pollyanna</b>.
+<li><b>13. Hedge My Bets</b>.
+<li><b>14. Float</b>.
+
+</ul>
+
+
+
+<style>
+  /* Hide the default browser arrow */
+  summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Play icon when CLOSED */
+  summary::before {
+    content: "▶\FE0E";
+    display: inline-block;
+    margin-right: 6px;
+  }
+
+  /* Pause icon when OPEN */
+  details[open] summary::before {
+    content: "⏸\FE0E";
+  }
+</style>
+
+
+<li style="list-style: none; text-align: left; padding-left: 0; margin-left: 0;">
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<details>
+    <summary><b>1. Through Line</b>.</summary>
+    <iframe style="border: 0; width: 100%; height: 42px;" src="https://bandcamp.com/EmbeddedPlayer/album=326760571/size=small/bgcol=ffffff/linkcol=0687f5/artwork=none/track=1514326769/transparent=true/" seamless><a href="https://briandickens.bandcamp.com/album/you-can-close-your-eyes-and-be-true">You Can Close Your Eyes and Be True by Brian Dickens</a></iframe>
+    <div>
+
+
+<div>Illegible recipes, marks in the dark.</div>
+<div>Night vision still isn't quite up to par.</div>
+<div>and hope it has taken me only this far</div>
+<div>and I've been pretty easy to please</div>
+<p>
+<div>to be honest,</div>
+<div>the hardest hits did make me modest,</div>
+<div>but the order seems lacking to me</div>
+<div>my dying comes nearer,</div>
+<div>but it's not getting clearer,</div>
+<div>what the throughline seems to be</div>
+<p>
+<div><span class="tooltip" tabindex="0" data-tip="after COVID this is a moderately ballsy line">my world has changed but our world has not</span></div>
+<div>time is just rain and man, I need a mop</div>
+<div>my bi weekly paychecks got fished for and caught,</div>
+<div>but for what if I'm always this beat?</div>
+<p>
+<div>it's a fact that my panic attacks have relaxed</div>
+<div>but my bank account it ain't stayin' green</div>
+<div>my dying comes nearer</div>
+<div>but it's not getting clearer</div>
+<div>what the throughline seems to be</div>
+<p>
+<div>but what remains opaque is the gift of every day</div>
+<div><span class="tooltip" tabindex="0" data-tip="yet another use of &quot;flounder&quot;, which I love to use in Big Fish as well">to flounder or flourish, correct or collapse</span></div>
+<div><span class="tooltip" tabindex="0" data-tip="I am a little squawking being from the soil">the world gave me a voice so I guess I best employ</span></div>
+<div>some friendly words to say, or at least try, anyway.</div>
+<p>
+<div><span class="tooltip" tabindex="0" data-tip="potty mouth is mandatory">and if I can't curse then I'm not gunna talk</span></div>
+<div>I'll be patient like canyons gettin' carved out of rock</div>
+<div><span class="tooltip" tabindex="0" data-tip="the Honnold &quot;comfy and cozy&quot; quote.">no character grows where discomfort does not</span></div>
+<div>and dodging it won't make you free</div>
+<p>
+<div>but regardless of all of this juggling and struggling</div>
+<div>composure's no easier to keep</div>
+<div>my dying comes nearer</div>
+<div>but it's not getting clearer</div>
+<div>what the through line seems to be</div>
+
+
+      <button type="button" class="close-btn" onclick="this.closest('details').removeAttribute('open')">
+        (CLOSE THROUGH LINE)
+      </button>
+    </div>
+  </details>
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<details>
+    <summary><b>2. Laying Awake, Dreaming</b>.</summary>
+    <iframe style="border: 0; width: 100%; height: 42px;" src="https://bandcamp.com/EmbeddedPlayer/album=326760571/size=small/bgcol=ffffff/linkcol=0687f5/artwork=none/track=3079744083/transparent=true/" seamless><a href="https://briandickens.bandcamp.com/album/you-can-close-your-eyes-and-be-true">You Can Close Your Eyes and Be True by Brian Dickens</a></iframe>
+    <div>
+
+<div><span class="tooltip" tabindex="0" data-tip="I went to the UN with my Mom.">the first time I went to NYC</span></div>
+<div>I didn’t take the taxis, welp, silly me</div>
+<div>I skipped the subways too that day</div>
+<div><span class="tooltip" tabindex="0" data-tip="Indeed, we walked from Radio City, to the UN.">just slogged across Manhattan feet aflame</span></div>
+<div><span class="tooltip" tabindex="0" data-tip="all the way over at Javits, exactly across the island.">caught up to the homebound bus</span></div>
+<div><span class="tooltip" tabindex="0" data-tip="ok kids, this is what we call hyperbole">got stuck in traffic for a month</span></div>
+<div>but at least I was sitting still</div>
+<div><span class="tooltip" tabindex="0" data-tip="my Mom was asleep before we even left the island.">every atom got spent, but I got my fill</span></div>
+<div>catching up my breathing</div>
+<div>laying awake dreaming</div>
+<p>
+<div><span class="tooltip" tabindex="0" data-tip="this indeed happened, in 2015.">joined a band in Savannah land</span></div>
+<div>had the Georgia sun cooking up my tan.</div>
+<div>gawking up at all the trees</div>
+<div><span class="tooltip" tabindex="0" data-tip="they run a lot of power poles over the beautiful trees there.">how the power lines could not compete.</span></div>
+<div>played the gig and partied forth</div>
+<div><span class="tooltip" tabindex="0" data-tip="the whole thing did go to shit after that.">on the best day of the whole damned tour,</span></div>
+<div>but that night I just couldn’t sleep</div>
+<div><span class="tooltip" tabindex="0" data-tip="I will never know how I was so wired and crazy. I mean, I know">even seven PBR’s deep</span></div>
+<div>catching up my breathing</div>
+<div>laying awake dreaming.</div>
+<p>
+<div>“Buy the ticket, take the ride”</div>
+<div>Hunter Thompson used to govern</div>
+<div>way too much of my life.</div>
+<div>Cause now I can’t be as sure</div>
+<div>that abandonment is gunna be my cure.</div>
+<div>Since everybody needs a plan</div>
+<div>to find peace however they can</div>
+<div>but mine tends to be the kind</div>
+<div><span class="tooltip" tabindex="0" data-tip="&quot;we're all just doing our best&quot; is a phrase I hate but it keeps being proved">that leaves me sleepy, stupid and blind</span></div>
+<div>and catching up my breathing</div>
+<div>laying awake dreaming.</div>
+
+
+
+      <button type="button" class="close-btn" onclick="this.closest('details').removeAttribute('open')">
+        (CLOSE LAYING AWAKE, DREAMING)
+      </button>
+    </div>
+  </details>
+
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<details>
+    <summary><b>3. Up To Me</b>.</summary>
+    <iframe style="border: 0; width: 100%; height: 42px;" src="https://bandcamp.com/EmbeddedPlayer/album=326760571/size=small/bgcol=ffffff/linkcol=0687f5/artwork=none/track=1563891497/transparent=true/" seamless><a href="https://briandickens.bandcamp.com/album/you-can-close-your-eyes-and-be-true">You Can Close Your Eyes and Be True by Brian Dickens</a></iframe>
+    <div>
+
+<div>I don’t believe that anybody ever stopped me</div>
+<div>crawled into my window, spit into my coffee,</div>
+<div>wasted a roast down my kitchen sink's flow</div>
+<div>nor did anybody cover up the sunshine</div>
+<div>sew a bunch of sheets</div>
+<div>and send em up sky high</div>
+<div>for a darker noon, for a certain daily gloom.</div>
+<div>But what did occur was a lapse in faith</div>
+<div>that no matter what in life I’d have a say</div>
+<div>for what could bring me down</div>
+<div>you’d think I know it’s up to me by now.</div>
+<p>
+<div>I don’t believe that anybody ever stopped me</div>
+<div><span class="tooltip" tabindex="0" data-tip="for sleepin with the fishes.">stuck me in a bucket filled it full of concrete</span></div>
+<div>goopy shoes in a gravelly brew</div>
+<div><span class="tooltip" tabindex="0" data-tip="though at one time, my smile was indeed stapled.">and nor did anybody staple up my smile</span></div>
+<div>leave me all alone in a tearful pile</div>
+<div>wishing for my revenge for sure</div>
+<div>but what did occur was a fateful fall</div>
+<div>into a pit of thinking</div>
+<div>like I'd never get to make the call</div>
+<div>in what could bring me down,</div>
+<div>you’d think I’d know it’s up to me by now.</div>
+<p>
+<div>I don’t believe that anybody ever stopped me,</div>
+<div>crusaded on my brain with a tiny little army</div>
+<div><span class="tooltip" tabindex="0" data-tip="an especially icky line that I wish were ickier.">in caves of wax, they'll wage their attacks</span></div>
+<div>and nor did anybody take away my heartbeat,</div>
+<div>hit me with the paddles and yelled clear loudly,</div>
+<div><span class="tooltip" tabindex="0" data-tip="20, 20, 24 hours to go, I wanna be defibrillated">wicked zap with my shirt rolled back.</span></div>
+<div>but what did occur was a few bad years</div>
+<div>when I passed over knowledge, opted for fear</div>
+<div>of what could bring me down,</div>
+<div>you’d think I know it’s up to me by now</div>
+<div>and now nothing can keep me down,</div>
+<div>you’d think I know it’s up to me by now</div>
+      <button type="button" class="close-btn" onclick="this.closest('details').removeAttribute('open')">
+        (CLOSE UP TO ME)
+      </button>
+    </div>
+  </details>
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<!-------------------------------------------->
+<details>
+    <summary><b>4. Little Eyes</b>.</summary>
+    <iframe style="border: 0; width: 100%; height: 42px;" src="https://bandcamp.com/EmbeddedPlayer/album=326760571/size=small/bgcol=ffffff/linkcol=0687f5/artwork=none/track=2338197434/transparent=true/" seamless><a href="https://briandickens.bandcamp.com/album/you-can-close-your-eyes-and-be-true">You Can Close Your Eyes and Be True by Brian Dickens</a></iframe>
+
+<div><span class="tooltip" tabindex="0" data-tip="&quot;believe in the holy contour of life&quot; Jack Kerouac's 20th rule for writing.">the contour of my story arc</span></div>
+<div>was bending toward the ground</div>
+<div>my dreams were going dry</div>
+<div>there was no justifying how</div>
+<div><span class="tooltip" tabindex="0" data-tip="my big creative dearth from 2023-2024.">my heart’s creations just found stagnation</span></div>
+<div>and all without a sound</div>
+<div>was like a silent winding down</div>
+<p>
+<div>til I got the greatest gift</div>
+<div>by giving every waking hour</div>
+<div>to a woman and a child</div>
+<div><span class="tooltip" tabindex="0" data-tip="she really does have a surplus of vases. vah-ziz.">how I loved bringing them flowers</span></div>
+<div>though mother’s love for me is faint</div>
+<div>I wish I had the power</div>
+<div>to fix myself and wow her</div>
+<p>
+<div>but it hasn’t hit me yet</div>
+<div><span class="tooltip" tabindex="0" data-tip="you should live for tomorrow, but not be sad today because you're waiting. dark line.">the threat of living for tomorrow</span></div>
+<div>I know a child can recognize</div>
+<div>a face fallen in sorrow</div>
+<div>yes there’s little eyes watching</div>
+<div><span class="tooltip" tabindex="0" data-tip="those big ol brown saucers">little eyes on me</span></div>
+<p>
+<div>that kid is growing tall and strong</div>
+<div>and wiser all the time</div>
+<div>outgrowing coats and cracking jokes</div>
+<div><span class="tooltip" tabindex="0" data-tip="nothing beats endless burns from a child.">just roasting me alive</span></div>
+<div>so it’s a shame I only irritate</div>
+<div>the giver of her life</div>
+<div>but I’ll keep my smile bright</div>
+<p>
+<div>cause there are gentle moments</div>
+<div>that sneak in through all the rest</div>
+<div>when the bustle finally settles</div>
+<div>I’m still awfully glad we met</div>
+<div>and even if our story ends</div>
+<div>I’m still willing to bet</div>
+<div><span class="tooltip" tabindex="0" data-tip="I ended up being left with a lot of free time to be depressed">I won’t be left with just regrets</span></div>
+<p>
+<div>but when I’m thinking straight</div>
+<div>I see the purpose I discovered</div>
+<div>a silly stubborn patient partner</div>
+<div><span class="tooltip" tabindex="0" data-tip="father cosplay is a hoot">to a loving mother</span></div>
+<div>and those little eyes watching</div>
+<div>little eyes watching</div>
+<div>little eyes on me</div>
+      <button type="button" class="close-btn" onclick="this.closest('details').removeAttribute('open')">
+        (CLOSE LITTLE EYES)
+      </button>
+    </div>
+  </details>
+
+
+
+
+
+
+
 
 </div>
 </body>
